@@ -539,7 +539,7 @@ async function sincronizarRadar03(novas, opts = {}) {
     });
 
     const postResp = await fetch(CONTROLE03_STATE_URL, {
-      method: 'POST', headers: radar03AuthHeaders(), body: JSON.stringify({ data, expected_updated_at: state.updated_at || null, merge_casas: [CASA_RADAR03] }),
+      method: 'POST', headers: radar03AuthHeaders(), body: JSON.stringify({ data: [casa], expected_updated_at: state.updated_at || null, merge_casas: [CASA_RADAR03] }),
     });
     if (!postResp.ok) {
       const body = await postResp.text().catch(() => '');
